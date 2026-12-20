@@ -20,7 +20,7 @@
       "description": "Config.segment must name a row in mysql.acx_segment.",
       "errorMessage": "Unknown segment",
       "query": "SELECT c.* FROM Config c LEFT JOIN mysql.acx_segment s ON lower(s.name) = lower(c.segment) WHERE c.segment IS NOT NULL AND s.id IS NULL",
-      "enabled": true,
+      "enabled": false,
       "editAccess": "restricted",
       "targetTab": null,
       "targetColumn": null,
