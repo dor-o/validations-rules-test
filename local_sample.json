@@ -16,7 +16,7 @@
   "eventRows": null,
   "eventRules": [
     {
-      "id": "01a27f72-a387-733e-b428-1cd4df1f4156",
+      "id": "01a2958a-b867-737a-a98b-dadbb2e2d465",
       "name": "Segment exists in acx_segment",
       "description": "Config.segment must name a row in mysql.acx_segment.",
       "errorMessage": "Unknown segment",
@@ -28,8 +28,8 @@
       "targetRow": null
     },
     {
-      "id": "01a27f72-a387-733e-b428-1cd5e2652211",
-      "name": "Segment is required (test)",
+      "id": "01a2958a-b868-79d3-8de3-aa74d6ee69e2",
+      "name": "Segment is required",
       "description": "Every Config row needs a segment (from git).",
       "errorMessage": "Config.segment is empty",
       "query": "SELECT * FROM Config WHERE segment IS NULL OR trim(segment) = ''",
@@ -40,7 +40,7 @@
       "targetRow": null
     },
     {
-      "id": "01a29485-2cf1-7b5f-991a-f5a2eb910f90",
+      "id": "01a2958a-b868-79d3-8de3-aa75b4b8adc1",
       "name": "delete rule test",
       "description": "",
       "errorMessage": "error",
