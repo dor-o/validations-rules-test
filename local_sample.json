@@ -1,0 +1,58 @@
+{
+  "type": "local_sample",
+  "label": "Local sample",
+  "icon": "flask",
+  "editAccess": "public",
+  "notes": "",
+  "eventSchema": {
+    "Config": [
+      "segment",
+      {
+        "name": "Reward",
+        "optional": true
+      }
+    ]
+  },
+  "eventRows": null,
+  "eventRules": [
+    {
+      "name": "Segment exists in acx_segment",
+      "description": "Config.segment must name a row in mysql.acx_segment.",
+      "errorMessage": "Unknown segment",
+      "query": "SELECT c.* FROM Config c LEFT JOIN mysql.acx_segment s ON lower(s.name) = lower(c.segment) WHERE c.segment IS NOT NULL AND s.id IS NULL",
+      "enabled": true,
+      "editAccess": "restricted",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "name": "Segment is required",
+      "description": "Every Config row needs a segment (from git).",
+      "errorMessage": "Config.segment is empty",
+      "query": "SELECT * FROM Config WHERE segment IS NULL OR trim(segment) = ''",
+      "enabled": true,
+      "editAccess": "restricted",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    }
+  ],
+  "rewardRules": [
+    {
+      "name": "Coins reward is bounded",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Config",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT * FROM CoinsReward WHERE TRY_CAST(Amount AS BIGINT) > 1000000",
+          "errorMessage": "Coins reward above 1,000,000",
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
