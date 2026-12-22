@@ -17,7 +17,7 @@
   "eventRules": [
     {
       "id": "01a27f72-a387-733e-b428-1cd4df1f4156",
-      "name": "Segment exists in acx_segment",
+      "name": "Segment exists in acx_segment - edited",
       "description": "Config.segment must name a row in mysql.acx_segment.",
       "errorMessage": "Unknown segment",
       "query": "SELECT c.* FROM Config c LEFT JOIN mysql.acx_segment s ON lower(s.name) = lower(c.segment) WHERE c.segment IS NOT NULL AND s.id IS NULL",
