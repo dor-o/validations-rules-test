@@ -1,0 +1,1951 @@
+{
+  "type": "Fishing",
+  "label": "Fishing",
+  "icon": "",
+  "editAccess": "public",
+  "notes": "",
+  "eventSchema": {
+    "Cast Probabilities": [
+      {
+        "configChangeable": false,
+        "name": "Cast Result"
+      },
+      "Weight",
+      "Min Amount Of SP",
+      "Max Amount Of SP",
+      {
+        "configChangeable": false,
+        "name": "SP Distribution"
+      },
+      "Hook Eligible",
+      "Multi Catch Eligible"
+    ],
+    "Collection": [
+      {
+        "configChangeable": false,
+        "name": "Page"
+      },
+      {
+        "configChangeable": false,
+        "name": "Slot Position"
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish DR"
+      },
+      {
+        "configChangeable": false,
+        "name": "Effort (SP)"
+      },
+      {
+        "configChangeable": false,
+        "name": "Reward"
+      },
+      {
+        "configChangeable": false,
+        "name": "Slot Visuals"
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish FU"
+      },
+      "Fish Cap"
+    ],
+    "Duplication Bar": [
+      {
+        "configChangeable": false,
+        "name": "Parameter"
+      },
+      {
+        "configChangeable": false,
+        "name": "Effort"
+      },
+      {
+        "configChangeable": false,
+        "name": "Reward"
+      }
+    ],
+    "Globals": [
+      "Parameter",
+      "Value"
+    ],
+    "Multi Catch": [
+      {
+        "configChangeable": false,
+        "name": "MultiCatchDR"
+      },
+      {
+        "configChangeable": false,
+        "name": "MinAmountOfItems"
+      },
+      {
+        "configChangeable": false,
+        "name": "MaxAmountOfItems"
+      },
+      {
+        "configChangeable": false,
+        "name": "MultiCatchDistribution"
+      }
+    ],
+    "Multiplier": [
+      {
+        "configChangeable": false,
+        "name": "Multiplier"
+      },
+      {
+        "configChangeable": false,
+        "name": "Light Tone Color"
+      },
+      {
+        "configChangeable": false,
+        "name": "Mid Tone Color"
+      },
+      {
+        "configChangeable": false,
+        "name": "Dark Tone Color"
+      },
+      {
+        "configChangeable": false,
+        "name": "Text Color"
+      }
+    ],
+    "Visuals": [
+      {
+        "configChangeable": false,
+        "name": "Parameter"
+      },
+      {
+        "configChangeable": false,
+        "name": "Value"
+      }
+    ]
+  },
+  "eventRows": {
+    "Globals": [
+      {
+        "configChangeable": false,
+        "name": "Hook DR"
+      },
+      {
+        "configChangeable": false,
+        "name": "Duplication DR"
+      },
+      {
+        "configChangeable": false,
+        "name": "GrandPrizeRewards"
+      },
+      {
+        "configChangeable": false,
+        "name": "Duplication Bar FU"
+      },
+      {
+        "configChangeable": false,
+        "name": "Toaster Close Time"
+      },
+      "IsRecompletion",
+      {
+        "configChangeable": false,
+        "name": "Tutorial Free Hooks",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Tutorial Guided Multiplier",
+        "optional": true
+      }
+    ],
+    "Visuals": [
+      {
+        "configChangeable": false,
+        "name": "Main Badge"
+      },
+      {
+        "configChangeable": false,
+        "name": "Badge Shell Icon"
+      },
+      {
+        "configChangeable": false,
+        "name": "Badge Background"
+      },
+      {
+        "configChangeable": false,
+        "name": "Toaster Background"
+      },
+      {
+        "configChangeable": false,
+        "name": "FishCard_img"
+      },
+      {
+        "configChangeable": false,
+        "name": "Info Background"
+      },
+      {
+        "configChangeable": false,
+        "name": "Info Page 1"
+      },
+      {
+        "configChangeable": false,
+        "name": "Info Page 2"
+      },
+      {
+        "configChangeable": false,
+        "name": "Collection Info Background"
+      },
+      {
+        "configChangeable": false,
+        "name": "Collection Info Page 1"
+      },
+      {
+        "configChangeable": false,
+        "name": "Grand Prize Component"
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish Button Label"
+      },
+      {
+        "configChangeable": false,
+        "name": "DR Counter Background"
+      },
+      {
+        "configChangeable": false,
+        "name": "Collection Badge"
+      },
+      {
+        "configChangeable": false,
+        "name": "Collection Screen Background"
+      },
+      {
+        "configChangeable": false,
+        "name": "Collection Screen Border"
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish Button Face",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish Button Face Pressed",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Auto Fish Button",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish Button Frame",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish Button Frame Background",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Fish Button Tail",
+        "optional": true
+      },
+      {
+        "configChangeable": false,
+        "name": "Multiplier Button",
+        "optional": true
+      }
+    ]
+  },
+  "eventRules": [
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7739ce8891a6",
+      "name": "Cast Probabilities - At least 3 Hook Eligible",
+      "description": "At least 3 rows must have Hook Eligible = TRUE.",
+      "errorMessage": "[Cast Probabilities] At least 3 rows must have Hook Eligible = TRUE.",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(fewer than 3 Hook Eligible rows)' AS \"Problem\"\nWHERE (SELECT COUNT(*) FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Cast Result\", '')) <> '' AND upper(TRIM(COALESCE(p.\"Hook Eligible\", ''))) = 'TRUE') < 3;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-773af1f1582c",
+      "name": "Cast Probabilities - At least 3 Multi Catch Eligible",
+      "description": "At least 3 rows must have Multi Catch Eligible = TRUE.",
+      "errorMessage": "[Cast Probabilities] At least 3 rows must have Multi Catch Eligible = TRUE.",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(fewer than 3 Multi Catch Eligible rows)' AS \"Problem\"\nWHERE (SELECT COUNT(*) FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Cast Result\", '')) <> '' AND upper(TRIM(COALESCE(p.\"Multi Catch Eligible\", ''))) = 'TRUE') < 3;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-773b4c9d7fc5",
+      "name": "Cast Probabilities - Cast Result required",
+      "description": "Every row needs a Cast Result.",
+      "errorMessage": "[Cast Probabilities] Cast Result is required.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE (TRIM(COALESCE(p.\"Cast Result\", '')) <> '' OR TRIM(COALESCE(p.\"Weight\", '')) <> '' OR TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) <> '' OR TRIM(COALESCE(p.\"Hook Eligible\", '')) <> '' OR TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) <> '') AND TRIM(COALESCE(p.\"Cast Result\", '')) = '';",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-773cb3e617e8",
+      "name": "Cast Probabilities - Fish exists in Collection",
+      "description": "A Cast Result starting with dr:Fish must be a Fish DR in the Collection tab.",
+      "errorMessage": "[Cast Probabilities] A fish Cast Result must exist in the Collection tab's Fish DR column.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE starts_with(TRIM(COALESCE(p.\"Cast Result\", '')), 'dr:Fish') AND NOT EXISTS (SELECT 1 FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish DR\", '')) = TRIM(COALESCE(p.\"Cast Result\", '')));",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-773d93781ed1",
+      "name": "Cast Probabilities - Fish rows need SP fields",
+      "description": "A fish row (dr:Fish...) must have Min Amount Of SP, Max Amount Of SP and SP Distribution.",
+      "errorMessage": "[Cast Probabilities] A fish row must have Min Amount Of SP, Max Amount Of SP and SP Distribution populated.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE starts_with(TRIM(COALESCE(p.\"Cast Result\", '')), 'dr:Fish') AND (TRIM(COALESCE(p.\"Min Amount Of SP\", '')) = '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) = '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) = '');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-773e2994b488",
+      "name": "Cast Probabilities - Hook Eligible",
+      "description": "Hook Eligible must be TRUE or FALSE.",
+      "errorMessage": "[Cast Probabilities] Hook Eligible must be TRUE or FALSE.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Hook Eligible\", '')) <> '' AND upper(TRIM(COALESCE(p.\"Hook Eligible\", ''))) NOT IN ('TRUE', 'FALSE')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-773fc385187c",
+      "name": "Cast Probabilities - Hook Eligible required",
+      "description": "Hook Eligible can't be empty on a row that has any other value.",
+      "errorMessage": "[Cast Probabilities] Hook Eligible is required on a row that has any other value.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE (TRIM(COALESCE(p.\"Cast Result\", '')) <> '' OR TRIM(COALESCE(p.\"Weight\", '')) <> '' OR TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) <> '' OR TRIM(COALESCE(p.\"Hook Eligible\", '')) <> '' OR TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) <> '') AND TRIM(COALESCE(p.\"Hook Eligible\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7740f695ab99",
+      "name": "Cast Probabilities - Hook pool has an uncapped fish",
+      "description": "At least one Cast Result must be a Hook Eligible fish with Weight > 0 and a blank Fish Cap.",
+      "errorMessage": "[Cast Probabilities] The Hook pool needs at least one fish that is Hook Eligible = TRUE, has Weight above 0 and a blank Fish Cap in the Collection tab, so a cast never runs out of fish.",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(no uncapped fish drawable by Hook)' AS \"Problem\"\nWHERE NOT EXISTS (\n  SELECT 1 FROM \"Cast Probabilities\" p\n  JOIN \"Collection\" c ON TRIM(COALESCE(c.\"Fish DR\", '')) = TRIM(COALESCE(p.\"Cast Result\", ''))\n  WHERE upper(TRIM(COALESCE(p.\"Hook Eligible\", ''))) = 'TRUE'\n    AND CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Weight\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Weight\", '')) AS BIGINT) END > 0\n    AND TRIM(COALESCE(c.\"Fish DR\", '')) <> ''\n    AND TRIM(COALESCE(c.\"Fish Cap\", '')) = ''\n)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7741c093206c",
+      "name": "Cast Probabilities - Max Amount Of SP",
+      "description": "When filled, Max Amount Of SP must be a whole number.",
+      "errorMessage": "[Cast Probabilities] Max Amount Of SP must be an integer.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Max Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Max Amount Of SP\", '')) AS BIGINT) END IS NULL)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77424bf0e627",
+      "name": "Cast Probabilities - Min Amount Of SP",
+      "description": "When filled, Min Amount Of SP must be a whole number >= 1.",
+      "errorMessage": "[Cast Probabilities] Min Amount Of SP must be an integer >= 1.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Min Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Min Amount Of SP\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Min Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Min Amount Of SP\", '')) AS BIGINT) END < 1)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774304c04359",
+      "name": "Cast Probabilities - Min lower than Max",
+      "description": "Min Amount Of SP must be strictly lower than Max Amount Of SP.",
+      "errorMessage": "[Cast Probabilities] Min Amount Of SP must be lower than Max Amount Of SP.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Min Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Min Amount Of SP\", '')) AS BIGINT) END IS NOT NULL AND CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Max Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Max Amount Of SP\", '')) AS BIGINT) END IS NOT NULL AND CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Min Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Min Amount Of SP\", '')) AS BIGINT) END >= CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Max Amount Of SP\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Max Amount Of SP\", '')) AS BIGINT) END",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7744361eda86",
+      "name": "Cast Probabilities - Multi Catch Eligible",
+      "description": "Multi Catch Eligible must be TRUE or FALSE.",
+      "errorMessage": "[Cast Probabilities] Multi Catch Eligible must be TRUE or FALSE.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) <> '' AND upper(TRIM(COALESCE(p.\"Multi Catch Eligible\", ''))) NOT IN ('TRUE', 'FALSE')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774595ba7c5d",
+      "name": "Cast Probabilities - Multi Catch Eligible required",
+      "description": "Multi Catch Eligible can't be empty on a row that has any other value.",
+      "errorMessage": "[Cast Probabilities] Multi Catch Eligible is required on a row that has any other value.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE (TRIM(COALESCE(p.\"Cast Result\", '')) <> '' OR TRIM(COALESCE(p.\"Weight\", '')) <> '' OR TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) <> '' OR TRIM(COALESCE(p.\"Hook Eligible\", '')) <> '' OR TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) <> '') AND TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774643256c90",
+      "name": "Cast Probabilities - Multi Catch pool has an uncapped fish",
+      "description": "At least one Cast Result must be a Multi Catch Eligible fish with Weight > 0 and a blank Fish Cap.",
+      "errorMessage": "[Cast Probabilities] The Multi Catch pool needs at least one fish that is Multi Catch Eligible = TRUE, has Weight above 0 and a blank Fish Cap in the Collection tab, so a cast never runs out of fish.",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(no uncapped fish drawable by Multi Catch)' AS \"Problem\"\nWHERE NOT EXISTS (\n  SELECT 1 FROM \"Cast Probabilities\" p\n  JOIN \"Collection\" c ON TRIM(COALESCE(c.\"Fish DR\", '')) = TRIM(COALESCE(p.\"Cast Result\", ''))\n  WHERE upper(TRIM(COALESCE(p.\"Multi Catch Eligible\", ''))) = 'TRUE'\n    AND CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Weight\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Weight\", '')) AS BIGINT) END > 0\n    AND TRIM(COALESCE(c.\"Fish DR\", '')) <> ''\n    AND TRIM(COALESCE(c.\"Fish Cap\", '')) = ''\n)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7747c8041de5",
+      "name": "Cast Probabilities - Non-fish rows leave SP fields empty",
+      "description": "A row that is not a fish (incl. Dead Spin) must leave Min/Max Amount Of SP and SP Distribution empty.",
+      "errorMessage": "[Cast Probabilities] A non-fish row must leave Min Amount Of SP, Max Amount Of SP and SP Distribution empty.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE (TRIM(COALESCE(p.\"Cast Result\", '')) <> '' OR TRIM(COALESCE(p.\"Weight\", '')) <> '' OR TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) <> '' OR TRIM(COALESCE(p.\"Hook Eligible\", '')) <> '' OR TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) <> '') AND NOT starts_with(TRIM(COALESCE(p.\"Cast Result\", '')), 'dr:Fish') AND (TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) <> '');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77487fd175f9",
+      "name": "Cast Probabilities - SP Distribution exists",
+      "description": "When filled, SP Distribution must be a Random rewards option (a key of RandomRewardsConfig in a live CCX).",
+      "errorMessage": "[Cast Probabilities] SP Distribution must match a Random rewards option.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"SP Distribution\", '')) <> '' AND NOT EXISTS (SELECT 1 FROM ccx_parameter cp JOIN ccx cc ON cc.Id = cp.CCXId WHERE cp.\"Key\" = 'RandomRewardsConfig' AND cc.Status = 2 AND json_valid(cp.\"Value\") AND list_contains(json_keys(cp.\"Value\"), TRIM(COALESCE(p.\"SP Distribution\", ''))))",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7749ecfe9d8d",
+      "name": "Cast Probabilities - Weight",
+      "description": "When filled, Weight must be a whole number of 0 or more.",
+      "errorMessage": "[Cast Probabilities] Weight must be an integer >= 0.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Weight\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Weight\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Weight\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Weight\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Weight\", '')) AS BIGINT) END < 0)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774a04633b68",
+      "name": "Cast Probabilities - Weight required",
+      "description": "Weight can't be empty on a row that has any other value.",
+      "errorMessage": "[Cast Probabilities] Weight is required on a row that has any other value.",
+      "query": "SELECT p.* FROM \"Cast Probabilities\" p WHERE (TRIM(COALESCE(p.\"Cast Result\", '')) <> '' OR TRIM(COALESCE(p.\"Weight\", '')) <> '' OR TRIM(COALESCE(p.\"Min Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"Max Amount Of SP\", '')) <> '' OR TRIM(COALESCE(p.\"SP Distribution\", '')) <> '' OR TRIM(COALESCE(p.\"Hook Eligible\", '')) <> '' OR TRIM(COALESCE(p.\"Multi Catch Eligible\", '')) <> '') AND TRIM(COALESCE(p.\"Weight\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774bec81264c",
+      "name": "Collection - At least one uncapped fish",
+      "description": "At least one Fish row must have a blank Fish Cap.",
+      "errorMessage": "[Collection] At least one Fish row must have a blank Fish Cap (unlimited).",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(no fish row with a blank Fish Cap)' AS \"Problem\"\nWHERE NOT EXISTS (SELECT 1 FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish DR\", '')) <> '' AND TRIM(COALESCE(c.\"Fish Cap\", '')) = '');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774c94848bb3",
+      "name": "Collection - Big item pairing",
+      "description": "For each pair (1,2) / (3,4) / (5,6): if one side's Slot Visuals starts with Big, the other side's Slot Visuals must be empty.",
+      "errorMessage": "[Collection] A Big Slot Visuals needs the other position of its pair (1-2, 3-4, 5-6) to be empty.",
+      "query": "SELECT c.* FROM \"Collection\" c\nWHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND starts_with(TRIM(COALESCE(c.\"Slot Visuals\", '')), 'Big')\n  AND EXISTS (SELECT 1 FROM \"Collection\" p\n              WHERE CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Page\", '')) AS BIGINT) END = CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END\n                AND CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Slot Position\", '')) AS BIGINT) END = CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Slot Position\", '')) AS BIGINT) END + CASE WHEN CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Slot Position\", '')) AS BIGINT) END % 2 = 1 THEN 1 ELSE -1 END\n                AND TRIM(COALESCE(p.\"Slot Visuals\", '')) <> '');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774d3372876a",
+      "name": "Collection - Effort (SP)",
+      "description": "When filled, Effort (SP) must be a whole number greater than 0.",
+      "errorMessage": "[Collection] Effort (SP) must be an integer greater than 0.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Effort (SP)\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Effort (SP)\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Effort (SP)\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Effort (SP)\", '')) AS BIGINT) END <= 0)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774e8f2b16ab",
+      "name": "Collection - Every page has 6 positions",
+      "description": "Every page must have all 6 Slot Positions (1-6), no more, no fewer.",
+      "errorMessage": "[Collection] Every page must contain exactly 6 rows, with Slot Positions 1-6 once each.",
+      "query": "SELECT c.* FROM \"Collection\" c\nWHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END IS NOT NULL\n  AND CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END IN (\n    SELECT CASE WHEN regexp_full_match(TRIM(COALESCE(g.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(g.\"Page\", '')) AS BIGINT) END FROM \"Collection\" g WHERE (TRIM(COALESCE(g.\"Page\", '')) <> '' OR TRIM(COALESCE(g.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(g.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(g.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(g.\"Reward\", '')) <> '' OR TRIM(COALESCE(g.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(g.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(g.\"Fish Cap\", '')) <> '') AND CASE WHEN regexp_full_match(TRIM(COALESCE(g.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(g.\"Page\", '')) AS BIGINT) END IS NOT NULL\n    GROUP BY CASE WHEN regexp_full_match(TRIM(COALESCE(g.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(g.\"Page\", '')) AS BIGINT) END\n    HAVING COUNT(*) <> 6 OR COUNT(DISTINCT CASE WHEN CASE WHEN regexp_full_match(TRIM(COALESCE(g.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(g.\"Slot Position\", '')) AS BIGINT) END BETWEEN 1 AND 6 THEN CASE WHEN regexp_full_match(TRIM(COALESCE(g.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(g.\"Slot Position\", '')) AS BIGINT) END END) <> 6)\n  AND TRY_CAST(c.\"Id\" AS BIGINT) = (SELECT MIN(TRY_CAST(f.\"Id\" AS BIGINT)) FROM \"Collection\" f WHERE (TRIM(COALESCE(f.\"Page\", '')) <> '' OR TRIM(COALESCE(f.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(f.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(f.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(f.\"Reward\", '')) <> '' OR TRIM(COALESCE(f.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(f.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(f.\"Fish Cap\", '')) <> '') AND CASE WHEN regexp_full_match(TRIM(COALESCE(f.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(f.\"Page\", '')) AS BIGINT) END = CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END);",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-774f5d197d25",
+      "name": "Collection - Fish Cap",
+      "description": "Fish Cap is blank (unlimited) or a whole number of 0 or more.",
+      "errorMessage": "[Collection] Fish Cap must be blank or an integer >= 0.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish Cap\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Fish Cap\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Fish Cap\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Fish Cap\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Fish Cap\", '')) AS BIGINT) END < 0);",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7750bd823f48",
+      "name": "Collection - Fish DR exists",
+      "description": "Fish DR must be a DR created in BO.",
+      "errorMessage": "[Collection] Fish DR must be an existing DR.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish DR\", '')) <> '' AND NOT EXISTS (SELECT 1 FROM mtx_dynamic_resource m WHERE m.\"Key\" = regexp_extract(TRIM(COALESCE(c.\"Fish DR\", '')), '(?i)^dr:(.+)$', 1) AND m.Status = 2);",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7751841ceb40",
+      "name": "Collection - Fish DR prefix",
+      "description": "Fish DR must start with dr:Fish.",
+      "errorMessage": "[Collection] Fish DR must start with 'dr:Fish'.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish DR\", '')) <> '' AND NOT starts_with(TRIM(COALESCE(c.\"Fish DR\", '')), 'dr:Fish');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7752c9ac3c66",
+      "name": "Collection - Fish FU",
+      "description": "When filled, Fish FU must be a number between 0 and 1.",
+      "errorMessage": "[Collection] Fish FU must be a number between 0 and 1.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish FU\", '')) <> '' AND (TRY_CAST(TRIM(COALESCE(c.\"Fish FU\", '')) AS DOUBLE) IS NULL OR TRY_CAST(TRIM(COALESCE(c.\"Fish FU\", '')) AS DOUBLE) < 0 OR TRY_CAST(TRIM(COALESCE(c.\"Fish FU\", '')) AS DOUBLE) > 1)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7753b24af386",
+      "name": "Collection - Fish row complete",
+      "description": "A Fish row needs Fish DR, Effort (SP), Reward, Slot Visuals and Fish FU all populated.",
+      "errorMessage": "[Collection] A Fish row must have Fish DR, Effort (SP), Reward, Slot Visuals and Fish FU all populated.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Fish DR\", '')) <> '' AND (TRIM(COALESCE(c.\"Effort (SP)\", '')) = '' OR TRIM(COALESCE(c.\"Reward\", '')) = '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) = '' OR TRIM(COALESCE(c.\"Fish FU\", '')) = '');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7754eb0e6a70",
+      "name": "Collection - Page",
+      "description": "When filled, Page must be an integer of at least 1.",
+      "errorMessage": "[Collection] Page must be an integer >= 1.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Page\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END < 1)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7755f8e8deff",
+      "name": "Collection - Page never decreases",
+      "description": "Page may repeat but must never go lower than the previous row.",
+      "errorMessage": "[Collection] Page must never decrease.",
+      "query": "SELECT * EXCLUDE (prev_page) FROM (SELECT c.*, LAG(CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END) OVER (ORDER BY TRY_CAST(c.\"Id\" AS BIGINT)) AS prev_page FROM \"Collection\" c WHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> ''))\nWHERE CASE WHEN regexp_full_match(TRIM(COALESCE(\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(\"Page\", '')) AS BIGINT) END < prev_page;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7756d86eda9b",
+      "name": "Collection - Page never skips",
+      "description": "After page N the next new Page must be exactly N+1.",
+      "errorMessage": "[Collection] Page values must not skip (each page must follow the previous one).",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END > (SELECT MIN(CASE WHEN regexp_full_match(TRIM(COALESCE(x.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(x.\"Page\", '')) AS BIGINT) END) FROM \"Collection\" x WHERE (TRIM(COALESCE(x.\"Page\", '')) <> '' OR TRIM(COALESCE(x.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(x.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(x.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(x.\"Reward\", '')) <> '' OR TRIM(COALESCE(x.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(x.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(x.\"Fish Cap\", '')) <> ''))\nAND NOT EXISTS (SELECT 1 FROM \"Collection\" p WHERE (TRIM(COALESCE(p.\"Page\", '')) <> '' OR TRIM(COALESCE(p.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(p.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(p.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(p.\"Reward\", '')) <> '' OR TRIM(COALESCE(p.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(p.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(p.\"Fish Cap\", '')) <> '') AND CASE WHEN regexp_full_match(TRIM(COALESCE(p.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(p.\"Page\", '')) AS BIGINT) END = CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END - 1);",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7757c00ed466",
+      "name": "Collection - Page required",
+      "description": "Page can't be empty on a row that has any other value.",
+      "errorMessage": "[Collection] Page is required on a row that has any other value.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND TRIM(COALESCE(c.\"Page\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7758dbedec9e",
+      "name": "Collection - Page starts at 1",
+      "description": "The first row's Page must be 1.",
+      "errorMessage": "[Collection] Page must start at 1.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND TRY_CAST(c.\"Id\" AS BIGINT) = (SELECT MIN(TRY_CAST(x.\"Id\" AS BIGINT)) FROM \"Collection\" x WHERE (TRIM(COALESCE(x.\"Page\", '')) <> '' OR TRIM(COALESCE(x.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(x.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(x.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(x.\"Reward\", '')) <> '' OR TRIM(COALESCE(x.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(x.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(x.\"Fish Cap\", '')) <> ''))\nAND COALESCE(CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Page\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Page\", '')) AS BIGINT) END, 0) <> 1;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775941a69b2e",
+      "name": "Collection - Placeholder/Blank row has no fish fields",
+      "description": "A row without a Fish DR must leave Effort (SP), Reward, Fish FU and Fish Cap empty.",
+      "errorMessage": "[Collection] A Placeholder/Blank row (no Fish DR) must leave Effort (SP), Reward, Fish FU and Fish Cap empty.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND TRIM(COALESCE(c.\"Fish DR\", '')) = '' AND (TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '');",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775af57016dd",
+      "name": "Collection - Slot Position",
+      "description": "When filled, Slot Position must be an integer from 1 to 6.",
+      "errorMessage": "[Collection] Slot Position must be an integer between 1 and 6.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Slot Position\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Slot Position\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(c.\"Slot Position\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(c.\"Slot Position\", '')) AS BIGINT) END NOT BETWEEN 1 AND 6)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775be6c705ee",
+      "name": "Collection - Slot Position required",
+      "description": "Slot Position can't be empty on a row that has any other value.",
+      "errorMessage": "[Collection] Slot Position is required on a row that has any other value.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE (TRIM(COALESCE(c.\"Page\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Position\", '')) <> '' OR TRIM(COALESCE(c.\"Fish DR\", '')) <> '' OR TRIM(COALESCE(c.\"Effort (SP)\", '')) <> '' OR TRIM(COALESCE(c.\"Reward\", '')) <> '' OR TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' OR TRIM(COALESCE(c.\"Fish FU\", '')) <> '' OR TRIM(COALESCE(c.\"Fish Cap\", '')) <> '') AND TRIM(COALESCE(c.\"Slot Position\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775c79c3d41b",
+      "name": "Collection - Slot Visuals exists in Visuals",
+      "description": "When filled, Slot Visuals must exactly match a parameter name defined in the Visuals tab (DICE-43511).",
+      "errorMessage": "[Collection] Slot Visuals must exactly match a parameter name defined in the Visuals tab.",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' AND NOT EXISTS (SELECT 1 FROM \"Visuals\" v WHERE TRIM(COALESCE(v.\"Parameter\", '')) = TRIM(COALESCE(c.\"Slot Visuals\", '')));",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775da97e3e39",
+      "name": "Collection - Slot Visuals naming",
+      "description": "When filled, Slot Visuals must be 'Small|Big Aquarium|Placeholder <number>'.",
+      "errorMessage": "[Collection] Slot Visuals must be 'Small Aquarium X', 'Big Aquarium X', 'Small Placeholder X' or 'Big Placeholder X' (X = number).",
+      "query": "SELECT c.* FROM \"Collection\" c WHERE TRIM(COALESCE(c.\"Slot Visuals\", '')) <> '' AND NOT regexp_full_match(TRIM(COALESCE(c.\"Slot Visuals\", '')), '(Small|Big) (Aquarium|Placeholder) [0-9]+')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775e8c2d591d",
+      "name": "Duplication Bar - At least one tier",
+      "description": "The Duplication Bar tab must define at least one tier.",
+      "errorMessage": "[Duplication Bar] At least one tier is required.",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(no tiers)' AS \"Problem\"\nWHERE (SELECT COUNT(*) FROM \"Duplication Bar\") = 0;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-775f068b01c3",
+      "name": "Duplication Bar - Effort",
+      "description": "When filled, Effort must be a whole number greater than 0.",
+      "errorMessage": "[Duplication Bar] Effort must be an integer greater than 0.",
+      "query": "SELECT d.* FROM \"Duplication Bar\" d WHERE TRIM(COALESCE(d.\"Effort\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(d.\"Effort\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(d.\"Effort\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(d.\"Effort\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(d.\"Effort\", '')) AS BIGINT) END <= 0)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776003c96656",
+      "name": "Duplication Bar - Effort required",
+      "description": "Effort can't be empty on a row that has any other value.",
+      "errorMessage": "[Duplication Bar] Effort is required on a row that has any other value.",
+      "query": "SELECT d.* FROM \"Duplication Bar\" d WHERE (TRIM(COALESCE(d.\"Parameter\", '')) <> '' OR TRIM(COALESCE(d.\"Effort\", '')) <> '' OR TRIM(COALESCE(d.\"Reward\", '')) <> '') AND TRIM(COALESCE(d.\"Effort\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7761607899eb",
+      "name": "Duplication Bar - Parameter required",
+      "description": "Parameter can't be empty on a row that has any other value.",
+      "errorMessage": "[Duplication Bar] Parameter is required on a row that has any other value.",
+      "query": "SELECT d.* FROM \"Duplication Bar\" d WHERE (TRIM(COALESCE(d.\"Parameter\", '')) <> '' OR TRIM(COALESCE(d.\"Effort\", '')) <> '' OR TRIM(COALESCE(d.\"Reward\", '')) <> '') AND TRIM(COALESCE(d.\"Parameter\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77629a0ae7aa",
+      "name": "Duplication Bar - Reward required",
+      "description": "Every tier needs a Reward.",
+      "errorMessage": "[Duplication Bar] Reward is required on every tier.",
+      "query": "SELECT d.* FROM \"Duplication Bar\" d WHERE (TRIM(COALESCE(d.\"Parameter\", '')) <> '' OR TRIM(COALESCE(d.\"Effort\", '')) <> '' OR TRIM(COALESCE(d.\"Reward\", '')) <> '') AND TRIM(COALESCE(d.\"Reward\", '')) = '';",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7763111d7c85",
+      "name": "Duplication Bar - Tier number",
+      "description": "When filled, Parameter must contain its tier number (1 or more), e.g. 'Tier 1'.",
+      "errorMessage": "[Duplication Bar] Parameter must carry a tier number >= 1 (e.g. 'Tier 1').",
+      "query": "SELECT d.* FROM \"Duplication Bar\" d WHERE TRIM(COALESCE(d.\"Parameter\", '')) <> '' AND (TRY_CAST(regexp_extract(TRIM(COALESCE(d.\"Parameter\", '')), '[0-9]+', 0) AS BIGINT) IS NULL OR TRY_CAST(regexp_extract(TRIM(COALESCE(d.\"Parameter\", '')), '[0-9]+', 0) AS BIGINT) < 1)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7764431dea3b",
+      "name": "Duplication Bar - Unique tiers",
+      "description": "A tier number may appear only once.",
+      "errorMessage": "[Duplication Bar] A tier is defined more than once.",
+      "query": "SELECT d.* FROM \"Duplication Bar\" d WHERE TRY_CAST(regexp_extract(TRIM(COALESCE(d.\"Parameter\", '')), '[0-9]+', 0) AS BIGINT) IS NOT NULL AND (SELECT COUNT(*) FROM \"Duplication Bar\" o WHERE TRY_CAST(regexp_extract(TRIM(COALESCE(o.\"Parameter\", '')), '[0-9]+', 0) AS BIGINT) = TRY_CAST(regexp_extract(TRIM(COALESCE(d.\"Parameter\", '')), '[0-9]+', 0) AS BIGINT)) > 1;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77655bd01eb3",
+      "name": "Globals - Duplicate parameters",
+      "description": "Each Globals parameter may appear only once.",
+      "errorMessage": "[Globals] A parameter is defined more than once.",
+      "query": "SELECT g.* FROM \"Globals\" g WHERE TRIM(COALESCE(g.\"Parameter\", '')) <> '' AND (SELECT COUNT(*) FROM \"Globals\" o WHERE TRIM(COALESCE(o.\"Parameter\", '')) = TRIM(COALESCE(g.\"Parameter\", ''))) > 1;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776686eb4c71",
+      "name": "Globals - Duplication Bar FU",
+      "description": "Value of the Duplication Bar FU row must be a number from 0 to 1.",
+      "errorMessage": "[Globals] Duplication Bar FU is missing or is not a number between 0 and 1.",
+      "query": "SELECT * FROM CurrentRow WHERE TRY_CAST(TRIM(__cell) AS DOUBLE) IS NULL OR TRY_CAST(TRIM(__cell) AS DOUBLE) NOT BETWEEN 0 AND 1",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": "Globals",
+      "targetColumn": "Value",
+      "targetRow": "Duplication Bar FU"
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776795e754a2",
+      "name": "Globals - Duplication DR",
+      "description": "Value of the Duplication DR row must be dr:<key> of a live DR.",
+      "errorMessage": "[Globals] Duplication DR is missing or is not an existing DR (expected dr:<key>).",
+      "query": "SELECT c.* FROM CurrentRow c\nLEFT JOIN mysql.mtx_dynamic_resource m ON LOWER(m.\"Key\") = LOWER(TRIM(substr(TRIM(c.__cell), 4))) AND m.Status = 2\nWHERE NOT regexp_matches(COALESCE(TRIM(c.__cell), ''), '^(?i)dr:\\S+$') OR m.\"Key\" IS NULL",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": "Globals",
+      "targetColumn": "Value",
+      "targetRow": "Duplication DR"
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776887228504",
+      "name": "Globals - Hook DR",
+      "description": "Value of the Hook DR row must be dr:<key> of a live DR.",
+      "errorMessage": "[Globals] Hook DR is missing or is not an existing DR (expected dr:<key>).",
+      "query": "SELECT c.* FROM CurrentRow c\nLEFT JOIN mysql.mtx_dynamic_resource m ON LOWER(m.\"Key\") = LOWER(TRIM(substr(TRIM(c.__cell), 4))) AND m.Status = 2\nWHERE NOT regexp_matches(COALESCE(TRIM(c.__cell), ''), '^(?i)dr:\\S+$') OR m.\"Key\" IS NULL",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": "Globals",
+      "targetColumn": "Value",
+      "targetRow": "Hook DR"
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7769f570b92c",
+      "name": "Globals - IsRecompletion",
+      "description": "Value of the IsRecompletion row must be TRUE or FALSE.",
+      "errorMessage": "[Globals] IsRecompletion is missing or is not TRUE or FALSE.",
+      "query": "SELECT * FROM CurrentRow WHERE upper(TRIM(COALESCE(__cell, ''))) NOT IN ('TRUE', 'FALSE')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": "Globals",
+      "targetColumn": "Value",
+      "targetRow": "IsRecompletion"
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776afcb09035",
+      "name": "Globals - Toaster Close Time",
+      "description": "Value of the Toaster Close Time row must be an integer of at least 1.",
+      "errorMessage": "[Globals] Toaster Close Time is missing or is not an integer >= 1.",
+      "query": "SELECT * FROM CurrentRow WHERE NOT regexp_matches(TRIM(COALESCE(__cell, '')), '^[0-9]+$') OR TRY_CAST(TRIM(__cell) AS BIGINT) < 1",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": "Globals",
+      "targetColumn": "Value",
+      "targetRow": "Toaster Close Time"
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776b0d69f4ac",
+      "name": "Multi Catch - At least one row",
+      "description": "The Multi Catch tab must contain its configuration row.",
+      "errorMessage": "[Multi Catch] The tab must contain the Multi Catch configuration row.",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(Multi Catch tab is empty)' AS \"Problem\"\nWHERE (SELECT COUNT(*) FROM \"Multi Catch\") = 0;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776c7b31001c",
+      "name": "Multi Catch - MaxAmountOfItems",
+      "description": "When filled, MaxAmountOfItems must be a whole number.",
+      "errorMessage": "[Multi Catch] MaxAmountOfItems must be an integer.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MaxAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) AS BIGINT) END IS NULL)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776d9fd8602e",
+      "name": "Multi Catch - MaxAmountOfItems required",
+      "description": "MaxAmountOfItems can't be empty on a row that has any other value.",
+      "errorMessage": "[Multi Catch] MaxAmountOfItems is required on a row that has any other value.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE (TRIM(COALESCE(n.\"MultiCatchDR\", '')) <> '' OR TRIM(COALESCE(n.\"MinAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MultiCatchDistribution\", '')) <> '') AND TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776e00da0a9a",
+      "name": "Multi Catch - Min lower than Max",
+      "description": "MinAmountOfItems must be lower than MaxAmountOfItems.",
+      "errorMessage": "[Multi Catch] MinAmountOfItems must be lower than MaxAmountOfItems.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MinAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MinAmountOfItems\", '')) AS BIGINT) END IS NOT NULL AND CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MaxAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) AS BIGINT) END IS NOT NULL AND CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MinAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MinAmountOfItems\", '')) AS BIGINT) END >= CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MaxAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) AS BIGINT) END;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-776fc8f51a15",
+      "name": "Multi Catch - MinAmountOfItems",
+      "description": "When filled, MinAmountOfItems must be a whole number >= 1.",
+      "errorMessage": "[Multi Catch] MinAmountOfItems must be an integer >= 1.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE TRIM(COALESCE(n.\"MinAmountOfItems\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MinAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MinAmountOfItems\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(n.\"MinAmountOfItems\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(n.\"MinAmountOfItems\", '')) AS BIGINT) END < 1)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7770d8a8098d",
+      "name": "Multi Catch - MinAmountOfItems required",
+      "description": "MinAmountOfItems can't be empty on a row that has any other value.",
+      "errorMessage": "[Multi Catch] MinAmountOfItems is required on a row that has any other value.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE (TRIM(COALESCE(n.\"MultiCatchDR\", '')) <> '' OR TRIM(COALESCE(n.\"MinAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MultiCatchDistribution\", '')) <> '') AND TRIM(COALESCE(n.\"MinAmountOfItems\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77715acef309",
+      "name": "Multi Catch - MultiCatchDR",
+      "description": "When filled, MultiCatchDR must be a DR created in BO.",
+      "errorMessage": "[Multi Catch] MultiCatchDR must be an existing DR (dr:<key>).",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE TRIM(COALESCE(n.\"MultiCatchDR\", '')) <> '' AND NOT EXISTS (SELECT 1 FROM mtx_dynamic_resource m WHERE m.\"Key\" = regexp_extract(TRIM(COALESCE(n.\"MultiCatchDR\", '')), '(?i)^dr:(.+)$', 1) AND m.Status = 2)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777227b73689",
+      "name": "Multi Catch - MultiCatchDR required",
+      "description": "MultiCatchDR can't be empty on a row that has any other value.",
+      "errorMessage": "[Multi Catch] MultiCatchDR is required on a row that has any other value.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE (TRIM(COALESCE(n.\"MultiCatchDR\", '')) <> '' OR TRIM(COALESCE(n.\"MinAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MultiCatchDistribution\", '')) <> '') AND TRIM(COALESCE(n.\"MultiCatchDR\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7773bbe898f3",
+      "name": "Multi Catch - MultiCatchDistribution exists",
+      "description": "When filled, MultiCatchDistribution must be a Random rewards option (a key of RandomRewardsConfig in a live CCX).",
+      "errorMessage": "[Multi Catch] MultiCatchDistribution doesn't match a Random rewards option.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE TRIM(COALESCE(n.\"MultiCatchDistribution\", '')) <> '' AND NOT EXISTS (SELECT 1 FROM ccx_parameter cp JOIN ccx cc ON cc.Id = cp.CCXId WHERE cp.\"Key\" = 'RandomRewardsConfig' AND cc.Status = 2 AND json_valid(cp.\"Value\") AND list_contains(json_keys(cp.\"Value\"), TRIM(COALESCE(n.\"MultiCatchDistribution\", ''))))",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77740f50e3ba",
+      "name": "Multi Catch - MultiCatchDistribution required",
+      "description": "MultiCatchDistribution can't be empty on a row that has any other value.",
+      "errorMessage": "[Multi Catch] MultiCatchDistribution is required on a row that has any other value.",
+      "query": "SELECT n.* FROM \"Multi Catch\" n WHERE (TRIM(COALESCE(n.\"MultiCatchDR\", '')) <> '' OR TRIM(COALESCE(n.\"MinAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MaxAmountOfItems\", '')) <> '' OR TRIM(COALESCE(n.\"MultiCatchDistribution\", '')) <> '') AND TRIM(COALESCE(n.\"MultiCatchDistribution\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7775cfa569ac",
+      "name": "Multiplier - Dark Tone Color",
+      "description": "When filled, Dark Tone Color must be a #RRGGBB color.",
+      "errorMessage": "[Multiplier] Dark Tone Color must be a valid HEX color (#RRGGBB).",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE TRIM(COALESCE(m.\"Dark Tone Color\", '')) <> '' AND NOT regexp_full_match(TRIM(COALESCE(m.\"Dark Tone Color\", '')), '#[0-9a-fA-F]{6}')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777694ddd686",
+      "name": "Multiplier - Dark Tone Color required",
+      "description": "Dark Tone Color can't be empty on a row that has any other value.",
+      "errorMessage": "[Multiplier] Dark Tone Color is required on a row that has any other value.",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE (TRIM(COALESCE(m.\"Multiplier\", '')) <> '' OR TRIM(COALESCE(m.\"Light Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Mid Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Dark Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Text Color\", '')) <> '') AND TRIM(COALESCE(m.\"Dark Tone Color\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-7777f1097d46",
+      "name": "Multiplier - Light Tone Color",
+      "description": "When filled, Light Tone Color must be a #RRGGBB color.",
+      "errorMessage": "[Multiplier] Light Tone Color must be a valid HEX color (#RRGGBB).",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE TRIM(COALESCE(m.\"Light Tone Color\", '')) <> '' AND NOT regexp_full_match(TRIM(COALESCE(m.\"Light Tone Color\", '')), '#[0-9a-fA-F]{6}')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77785429f448",
+      "name": "Multiplier - Light Tone Color required",
+      "description": "Light Tone Color can't be empty on a row that has any other value.",
+      "errorMessage": "[Multiplier] Light Tone Color is required on a row that has any other value.",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE (TRIM(COALESCE(m.\"Multiplier\", '')) <> '' OR TRIM(COALESCE(m.\"Light Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Mid Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Dark Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Text Color\", '')) <> '') AND TRIM(COALESCE(m.\"Light Tone Color\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77798227f1af",
+      "name": "Multiplier - Mid Tone Color",
+      "description": "When filled, Mid Tone Color must be a #RRGGBB color.",
+      "errorMessage": "[Multiplier] Mid Tone Color must be a valid HEX color (#RRGGBB).",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE TRIM(COALESCE(m.\"Mid Tone Color\", '')) <> '' AND NOT regexp_full_match(TRIM(COALESCE(m.\"Mid Tone Color\", '')), '#[0-9a-fA-F]{6}')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777aefcb104a",
+      "name": "Multiplier - Mid Tone Color required",
+      "description": "Mid Tone Color can't be empty on a row that has any other value.",
+      "errorMessage": "[Multiplier] Mid Tone Color is required on a row that has any other value.",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE (TRIM(COALESCE(m.\"Multiplier\", '')) <> '' OR TRIM(COALESCE(m.\"Light Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Mid Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Dark Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Text Color\", '')) <> '') AND TRIM(COALESCE(m.\"Mid Tone Color\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777ba8b0e94e",
+      "name": "Multiplier - Multiplier required",
+      "description": "Multiplier can't be empty on a row that has any other value.",
+      "errorMessage": "[Multiplier] Multiplier is required on a row that has any other value.",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE (TRIM(COALESCE(m.\"Multiplier\", '')) <> '' OR TRIM(COALESCE(m.\"Light Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Mid Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Dark Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Text Color\", '')) <> '') AND TRIM(COALESCE(m.\"Multiplier\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777c26ccfbbf",
+      "name": "Multiplier - Multiplier value",
+      "description": "When filled, Multiplier must be a positive whole number.",
+      "errorMessage": "[Multiplier] Multiplier must be an integer > 0.",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE TRIM(COALESCE(m.\"Multiplier\", '')) <> '' AND (CASE WHEN regexp_full_match(TRIM(COALESCE(m.\"Multiplier\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(m.\"Multiplier\", '')) AS BIGINT) END IS NULL OR CASE WHEN regexp_full_match(TRIM(COALESCE(m.\"Multiplier\", '')), '-?[0-9]+') THEN TRY_CAST(TRIM(COALESCE(m.\"Multiplier\", '')) AS BIGINT) END <= 0)",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777d133b4a33",
+      "name": "Multiplier - Text Color",
+      "description": "When filled, Text Color must be a #RRGGBB color.",
+      "errorMessage": "[Multiplier] Text Color must be a valid HEX color (#RRGGBB).",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE TRIM(COALESCE(m.\"Text Color\", '')) <> '' AND NOT regexp_full_match(TRIM(COALESCE(m.\"Text Color\", '')), '#[0-9a-fA-F]{6}')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777eee533c81",
+      "name": "Multiplier - Text Color required",
+      "description": "Text Color can't be empty on a row that has any other value.",
+      "errorMessage": "[Multiplier] Text Color is required on a row that has any other value.",
+      "query": "SELECT m.* FROM \"Multiplier\" m WHERE (TRIM(COALESCE(m.\"Multiplier\", '')) <> '' OR TRIM(COALESCE(m.\"Light Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Mid Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Dark Tone Color\", '')) <> '' OR TRIM(COALESCE(m.\"Text Color\", '')) <> '') AND TRIM(COALESCE(m.\"Text Color\", '')) = ''",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-777fa2f488e0",
+      "name": "Visuals - Duplicate parameters",
+      "description": "Each Visuals parameter may appear only once.",
+      "errorMessage": "[Visuals] A parameter is defined more than once.",
+      "query": "SELECT v.* FROM \"Visuals\" v WHERE TRIM(COALESCE(v.\"Parameter\", '')) <> '' AND (SELECT COUNT(*) FROM \"Visuals\" o WHERE TRIM(COALESCE(o.\"Parameter\", '')) = TRIM(COALESCE(v.\"Parameter\", ''))) > 1;",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77809acb099c",
+      "name": "Visuals - Image exists & is live",
+      "description": "Every non-empty Value must be the key of an Active image in the image library. Empty Values are left to the required-visual rule.",
+      "errorMessage": "[Visuals] Value must reference an image that exists and is Active in the image library.",
+      "query": "SELECT v.* FROM \"Visuals\" v\nLEFT JOIN mysql.image_library i ON i.\"Key\" = TRIM(v.\"Value\") AND i.ImageStatus = 0\nWHERE TRIM(COALESCE(v.\"Value\", '')) <> ''\n  AND TRIM(COALESCE(v.\"Parameter\", '')) NOT IN ('Main Screen Scene', 'Main Screen Peon')\n  AND NOT regexp_full_match(TRIM(v.\"Value\"), '#[0-9A-Fa-f]{6}')\n  AND i.\"Key\" IS NULL",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77812fc0a3ad",
+      "name": "Visuals - Numbered visuals naming",
+      "description": "A Small/Big visual must be named 'Small|Big Aquarium|Placeholder <number>'.",
+      "errorMessage": "[Visuals] A visual starting with Small or Big must be named 'Small Aquarium X', 'Big Aquarium X', 'Small Placeholder X' or 'Big Placeholder X' (X = number).",
+      "query": "SELECT v.* FROM \"Visuals\" v WHERE regexp_matches(TRIM(COALESCE(v.\"Parameter\", '')), '^(Small|Big) ') AND NOT regexp_full_match(TRIM(COALESCE(v.\"Parameter\", '')), '(Small|Big) (Aquarium|Placeholder) [0-9]+')",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    },
+    {
+      "id": "01a2bc84-4c7e-752f-a41f-77827fa4529f",
+      "name": "Visuals - Required visual has an image",
+      "description": "Every required visual (story DICE-43511) and every numbered Small/Big Aquarium/Placeholder visual must have an image key in Value. The optional Fish Button / Auto Fish / Multiplier Button visuals may be empty.",
+      "errorMessage": "[Visuals] A required visual has no image in Value.",
+      "query": "SELECT v.* FROM \"Visuals\" v\nWHERE TRIM(COALESCE(v.\"Value\", '')) = ''\n  AND (TRIM(COALESCE(v.\"Parameter\", '')) IN ('Main Badge', 'Badge Shell Icon', 'Badge Background', 'Toaster Background', 'FishCard_img', 'Info Background', 'Info Page 1', 'Info Page 2', 'Collection Info Background', 'Collection Info Page 1', 'Grand Prize Component', 'Main Screen Scene', 'Main Screen Peon', 'Fish Button Label', 'DR Counter Background', 'Collection Badge', 'Collection Screen Background', 'Collection Screen Border')\n       OR regexp_full_match(TRIM(COALESCE(v.\"Parameter\", '')), '(Small|Big) (Aquarium|Placeholder) [0-9]+'))",
+      "enabled": true,
+      "editAccess": "public",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
+    }
+  ],
+  "rewardRules": [
+    {
+      "id": "01a2bc84-7815-7671-a787-550f41f033ef",
+      "name": "Fishing Reward Rules - Max 1 visible reward [Cast Result]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Cast Probabilities",
+      "column": "Cast Result",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT __depth, NULL AS dr FROM CoinsReward\n  UNION ALL SELECT __depth, NULL FROM RollsReward\n  UNION ALL SELECT __depth, NULL FROM TrailEnergyReward\n  UNION ALL SELECT __depth, NULL FROM BlastPicksReward\n  UNION ALL SELECT __depth, NULL FROM DACReward\n  UNION ALL SELECT __depth, NULL FROM DARReward\n  UNION ALL SELECT __depth, NULL FROM AllowanceReward\n  UNION ALL SELECT __depth, NULL FROM PresetReward\n  UNION ALL SELECT __depth, NULL FROM StickerPackReward\n  UNION ALL SELECT __depth, NULL FROM ChestReward\n  UNION ALL SELECT __depth, NULL FROM BoxReward\n  UNION ALL SELECT __depth, NULL FROM ChanceReward\n  UNION ALL SELECT __depth, NULL FROM RandomFormulaReward\n  UNION ALL SELECT __depth, DynamicResourceId FROM DynamicResourceReward\n) t\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = t.dr AND m.Status = 2\nWHERE t.__depth = '0' AND COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0\nHAVING COUNT(*) > 1",
+          "errorMessage": "[Cast Probabilities] Cast Result can hold only one reward (plus hidden DRs).",
+          "description": "At most 1 visible reward in the cell; hidden live DRs are unlimited."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-55102ace1d86",
+      "name": "Fishing Reward Rules - Max 2 visible rewards [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT __depth, NULL AS dr FROM CoinsReward\n  UNION ALL SELECT __depth, NULL FROM RollsReward\n  UNION ALL SELECT __depth, NULL FROM TrailEnergyReward\n  UNION ALL SELECT __depth, NULL FROM BlastPicksReward\n  UNION ALL SELECT __depth, NULL FROM DACReward\n  UNION ALL SELECT __depth, NULL FROM DARReward\n  UNION ALL SELECT __depth, NULL FROM AllowanceReward\n  UNION ALL SELECT __depth, NULL FROM PresetReward\n  UNION ALL SELECT __depth, NULL FROM StickerPackReward\n  UNION ALL SELECT __depth, NULL FROM ChestReward\n  UNION ALL SELECT __depth, NULL FROM BoxReward\n  UNION ALL SELECT __depth, NULL FROM ChanceReward\n  UNION ALL SELECT __depth, NULL FROM RandomFormulaReward\n  UNION ALL SELECT __depth, DynamicResourceId FROM DynamicResourceReward\n) t\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = t.dr AND m.Status = 2\nWHERE t.__depth = '0' AND COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0\nHAVING COUNT(*) > 2",
+          "errorMessage": "[Duplication Bar] Reward can hold up to 2 rewards (hidden DRs excluded).",
+          "description": "At most 2 visible rewards in the cell; hidden live DRs are unlimited."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-5511e067c69a",
+      "name": "Fishing Reward Rules - Max 3 visible rewards [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT __depth, NULL AS dr FROM CoinsReward\n  UNION ALL SELECT __depth, NULL FROM RollsReward\n  UNION ALL SELECT __depth, NULL FROM TrailEnergyReward\n  UNION ALL SELECT __depth, NULL FROM BlastPicksReward\n  UNION ALL SELECT __depth, NULL FROM DACReward\n  UNION ALL SELECT __depth, NULL FROM DARReward\n  UNION ALL SELECT __depth, NULL FROM AllowanceReward\n  UNION ALL SELECT __depth, NULL FROM PresetReward\n  UNION ALL SELECT __depth, NULL FROM StickerPackReward\n  UNION ALL SELECT __depth, NULL FROM ChestReward\n  UNION ALL SELECT __depth, NULL FROM BoxReward\n  UNION ALL SELECT __depth, NULL FROM ChanceReward\n  UNION ALL SELECT __depth, NULL FROM RandomFormulaReward\n  UNION ALL SELECT __depth, DynamicResourceId FROM DynamicResourceReward\n) t\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = t.dr AND m.Status = 2\nWHERE t.__depth = '0' AND COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0\nHAVING COUNT(*) > 3",
+          "errorMessage": "[Collection] Reward can hold up to 3 rewards (hidden DRs excluded).",
+          "description": "At most 3 visible rewards in the cell; hidden live DRs are unlimited."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-55129b98ecdf",
+      "name": "Fishing Reward Rules - Max 4 visible rewards [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT __depth, NULL AS dr FROM CoinsReward\n  UNION ALL SELECT __depth, NULL FROM RollsReward\n  UNION ALL SELECT __depth, NULL FROM TrailEnergyReward\n  UNION ALL SELECT __depth, NULL FROM BlastPicksReward\n  UNION ALL SELECT __depth, NULL FROM DACReward\n  UNION ALL SELECT __depth, NULL FROM DARReward\n  UNION ALL SELECT __depth, NULL FROM AllowanceReward\n  UNION ALL SELECT __depth, NULL FROM PresetReward\n  UNION ALL SELECT __depth, NULL FROM StickerPackReward\n  UNION ALL SELECT __depth, NULL FROM ChestReward\n  UNION ALL SELECT __depth, NULL FROM BoxReward\n  UNION ALL SELECT __depth, NULL FROM ChanceReward\n  UNION ALL SELECT __depth, NULL FROM RandomFormulaReward\n  UNION ALL SELECT __depth, DynamicResourceId FROM DynamicResourceReward\n) t\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = t.dr AND m.Status = 2\nWHERE t.__depth = '0' AND COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0\nHAVING COUNT(*) > 4",
+          "errorMessage": "[Globals] GrandPrizeRewards can contain at most 4 rewards (hidden DRs excluded).",
+          "description": "At most 4 visible rewards; hidden live DRs are unlimited."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-5513f8faa996",
+      "name": "Fishing Reward Rules - Min 1 visible reward [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT __depth, NULL AS dr FROM CoinsReward\n  UNION ALL SELECT __depth, NULL FROM RollsReward\n  UNION ALL SELECT __depth, NULL FROM TrailEnergyReward\n  UNION ALL SELECT __depth, NULL FROM BlastPicksReward\n  UNION ALL SELECT __depth, NULL FROM DACReward\n  UNION ALL SELECT __depth, NULL FROM DARReward\n  UNION ALL SELECT __depth, NULL FROM AllowanceReward\n  UNION ALL SELECT __depth, NULL FROM PresetReward\n  UNION ALL SELECT __depth, NULL FROM StickerPackReward\n  UNION ALL SELECT __depth, NULL FROM ChestReward\n  UNION ALL SELECT __depth, NULL FROM BoxReward\n  UNION ALL SELECT __depth, NULL FROM ChanceReward\n  UNION ALL SELECT __depth, NULL FROM RandomFormulaReward\n  UNION ALL SELECT __depth, DynamicResourceId FROM DynamicResourceReward\n) t\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = t.dr AND m.Status = 2\nWHERE t.__depth = '0' AND COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0\nHAVING COUNT(*) < 1",
+          "errorMessage": "[Globals] GrandPrizeRewards must contain at least 1 visible reward (hidden DRs don't count).",
+          "description": "At least 1 visible reward; hidden DRs don't count."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-55142b3c5a26",
+      "name": "Fishing Reward Rules - No partial squashing [Cast Result]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Cast Probabilities",
+      "column": "Cast Result",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM CurrentRow WHERE contains(COALESCE(\"Cast Result\", ''), chr(124))",
+          "errorMessage": "[Cast Probabilities] Cast Result can't use partial squashing (a | b): a Cast Result gives one reward, plus any hidden DRs.",
+          "description": "A Cast Result can't contain a | (partial squashing), which always means 2+ rewards."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-5515f18d1c2d",
+      "name": "Fishing Reward Rules - Required [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM CurrentRow WHERE __empty = 'true'",
+          "errorMessage": "[Globals] GrandPrizeRewards is missing or empty.",
+          "description": "The GrandPrizeRewards value can't be empty."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-55164e4e1787",
+      "name": "Fishing Reward Rules - Unsupported reward type [Cast Result]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Cast Probabilities",
+      "column": "Cast Result",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT 1 FROM CardReward\n  UNION ALL SELECT 1 FROM PiggyBreakReward\n  UNION ALL SELECT 1 FROM RandomReward\n  UNION ALL SELECT 1 FROM RewardsBucket\n  UNION ALL SELECT 1 FROM RandomCoinsReward\n  UNION ALL SELECT 1 FROM RandomRollsReward\n  UNION ALL SELECT 1 FROM RandomTrailEnergyReward\n  UNION ALL SELECT 1 FROM RandomBlastPicksReward\n  UNION ALL SELECT 1 FROM BoosterReward\n  UNION ALL SELECT 1 FROM RandomDACReward\n  UNION ALL SELECT 1 FROM RandomDARReward\n  UNION ALL SELECT 1 FROM MissingFormulaReward\n  UNION ALL SELECT 1 FROM ChestReward\n  UNION ALL SELECT 1 FROM BoxReward\n  UNION ALL SELECT 1 FROM StickerPackReward\n  UNION ALL SELECT 1 FROM ChanceReward\n  UNION ALL SELECT 1 FROM RandomFormulaReward\n) bad\nUNION ALL\nSELECT 1 FROM CurrentRow WHERE regexp_matches(concat(' ', lower(COALESCE(\"Cast Result\", ''))), concat('[\\s+(,:', chr(124), ']action\\s*\\('))",
+          "errorMessage": "[Cast Probabilities] Cast Result contains a reward type that isn't supported here (chests, boxes, stickers, ctg, cards, boosters, random ranges, formulas, game actions).",
+          "description": "Cast Result supports rolls, coins, DRs (flat/allowance, hidden), presets, trail, energy, blast picks, rolls reduction, or a direct DR (dr:X / dr:Fish_X)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-5517e8c69d8b",
+      "name": "Fishing Reward Rules - Unsupported reward type [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT 1 FROM CardReward\n  UNION ALL SELECT 1 FROM PiggyBreakReward\n  UNION ALL SELECT 1 FROM RandomReward\n  UNION ALL SELECT 1 FROM RewardsBucket\n  UNION ALL SELECT 1 FROM RandomCoinsReward\n  UNION ALL SELECT 1 FROM RandomRollsReward\n  UNION ALL SELECT 1 FROM RandomTrailEnergyReward\n  UNION ALL SELECT 1 FROM RandomBlastPicksReward\n  UNION ALL SELECT 1 FROM BoosterReward\n  UNION ALL SELECT 1 FROM RandomDACReward\n  UNION ALL SELECT 1 FROM RandomDARReward\n  UNION ALL SELECT 1 FROM MissingFormulaReward\n) bad\nUNION ALL\nSELECT 1 FROM CurrentRow WHERE regexp_matches(concat(' ', lower(COALESCE(\"Reward\", ''))), concat('[\\s+(,:', chr(124), ']action\\s*\\('))",
+          "errorMessage": "[Collection] Reward contains a reward type the client doesn't support (cards, boosters, piggy break, random ranges, formulas, game actions).",
+          "description": "Supported: rolls, coins, DAC/DAR, DRs (flat/allowance), presets, stickers, trail, energy, blast picks, rolls reduction, chests, boxes."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-55180c20a2cb",
+      "name": "Fishing Reward Rules - Unsupported reward type [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT 1 FROM CardReward\n  UNION ALL SELECT 1 FROM PiggyBreakReward\n  UNION ALL SELECT 1 FROM RandomReward\n  UNION ALL SELECT 1 FROM RewardsBucket\n  UNION ALL SELECT 1 FROM RandomCoinsReward\n  UNION ALL SELECT 1 FROM RandomRollsReward\n  UNION ALL SELECT 1 FROM RandomTrailEnergyReward\n  UNION ALL SELECT 1 FROM RandomBlastPicksReward\n  UNION ALL SELECT 1 FROM BoosterReward\n  UNION ALL SELECT 1 FROM RandomDACReward\n  UNION ALL SELECT 1 FROM RandomDARReward\n  UNION ALL SELECT 1 FROM MissingFormulaReward\n) bad\nUNION ALL\nSELECT 1 FROM CurrentRow WHERE regexp_matches(concat(' ', lower(COALESCE(\"Reward\", ''))), concat('[\\s+(,:', chr(124), ']action\\s*\\('))",
+          "errorMessage": "[Duplication Bar] Reward contains a reward type the client doesn't support (cards, boosters, piggy break, random ranges, formulas, game actions).",
+          "description": "Supported: rolls, coins, DAC/DAR, DRs (flat/allowance), presets, stickers, trail, energy, blast picks, rolls reduction, chests, boxes."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-55196e78ba89",
+      "name": "Fishing Reward Rules - Unsupported reward type [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM (\n  SELECT 1 FROM CardReward\n  UNION ALL SELECT 1 FROM PiggyBreakReward\n  UNION ALL SELECT 1 FROM RandomReward\n  UNION ALL SELECT 1 FROM RewardsBucket\n  UNION ALL SELECT 1 FROM RandomCoinsReward\n  UNION ALL SELECT 1 FROM RandomRollsReward\n  UNION ALL SELECT 1 FROM RandomTrailEnergyReward\n  UNION ALL SELECT 1 FROM RandomBlastPicksReward\n  UNION ALL SELECT 1 FROM BoosterReward\n  UNION ALL SELECT 1 FROM RandomDACReward\n  UNION ALL SELECT 1 FROM RandomDARReward\n  UNION ALL SELECT 1 FROM MissingFormulaReward\n) bad\nUNION ALL\nSELECT 1 FROM CurrentRow WHERE regexp_matches(concat(' ', lower(COALESCE(\"Value\", ''))), concat('[\\s+(,:', chr(124), ']action\\s*\\('))",
+          "errorMessage": "[Globals] GrandPrizeRewards contains a reward type the client doesn't support (cards, boosters, piggy break, random ranges, formulas, game actions).",
+          "description": "Supported: rolls, coins, DAC/DAR, DRs (flat/allowance), presets, stickers, trail, energy, blast picks, rolls reduction, chests, boxes."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-551ade2a501c",
+      "name": "Generic Reward Rules - #DR_RANDOM max not below min [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward r\nWHERE TRY_CAST(json_extract_string(to_json(r), '$.MaxValue') AS BIGINT) < TRY_CAST(json_extract_string(to_json(r), '$.MinValue') AS BIGINT)",
+          "errorMessage": "#DR_RANDOM max value can not be less than min value",
+          "description": "The #DR_RANDOM max value must be greater than or equal to the min value."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-551bdd0200d0",
+      "name": "Generic Reward Rules - #DR_RANDOM max not below min [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward r\nWHERE TRY_CAST(json_extract_string(to_json(r), '$.MaxValue') AS BIGINT) < TRY_CAST(json_extract_string(to_json(r), '$.MinValue') AS BIGINT)",
+          "errorMessage": "#DR_RANDOM max value can not be less than min value",
+          "description": "The #DR_RANDOM max value must be greater than or equal to the min value."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-551c3dd6546d",
+      "name": "Generic Reward Rules - #DR_RANDOM max not below min [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward r\nWHERE TRY_CAST(json_extract_string(to_json(r), '$.MaxValue') AS BIGINT) < TRY_CAST(json_extract_string(to_json(r), '$.MinValue') AS BIGINT)",
+          "errorMessage": "#DR_RANDOM max value can not be less than min value",
+          "description": "The #DR_RANDOM max value must be greater than or equal to the min value."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-551d96979060",
+      "name": "Generic Reward Rules - #DR_RANDOM min at least 1 [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward r\nWHERE TRY_CAST(json_extract_string(to_json(r), '$.MinValue') AS BIGINT) < 1",
+          "errorMessage": "#DR_RANDOM min value can not be less than 1",
+          "description": "The #DR_RANDOM min value must be 1 or more."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7815-7671-a787-551ee6365ff5",
+      "name": "Generic Reward Rules - #DR_RANDOM min at least 1 [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward r\nWHERE TRY_CAST(json_extract_string(to_json(r), '$.MinValue') AS BIGINT) < 1",
+          "errorMessage": "#DR_RANDOM min value can not be less than 1",
+          "description": "The #DR_RANDOM min value must be 1 or more."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c69b076f5dea",
+      "name": "Generic Reward Rules - #DR_RANDOM min at least 1 [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward r\nWHERE TRY_CAST(json_extract_string(to_json(r), '$.MinValue') AS BIGINT) < 1",
+          "errorMessage": "#DR_RANDOM min value can not be less than 1",
+          "description": "The #DR_RANDOM min value must be 1 or more."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c69c1377c769",
+      "name": "Generic Reward Rules - #DR_RANDOM only inside a box [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward WHERE __depth = '0'\nUNION ALL\nSELECT 1 FROM ChestReward\nWHERE regexp_matches(concat('+', regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)\\+\\s*#dr_random@')",
+          "errorMessage": "#DR_RANDOM can be used only as a part of a box reward",
+          "description": "#DR_RANDOM(...) is only valid directly inside box:...(...). Not at top level, not inside a chest."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c69de509bb48",
+      "name": "Generic Reward Rules - #DR_RANDOM only inside a box [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward WHERE __depth = '0'\nUNION ALL\nSELECT 1 FROM ChestReward\nWHERE regexp_matches(concat('+', regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)\\+\\s*#dr_random@')",
+          "errorMessage": "#DR_RANDOM can be used only as a part of a box reward",
+          "description": "#DR_RANDOM(...) is only valid directly inside box:...(...). Not at top level, not inside a chest."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c69e0e6c3f60",
+      "name": "Generic Reward Rules - #DR_RANDOM only inside a box [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM RandomFormulaReward WHERE __depth = '0'\nUNION ALL\nSELECT 1 FROM ChestReward\nWHERE regexp_matches(concat('+', regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)\\+\\s*#dr_random@')",
+          "errorMessage": "#DR_RANDOM can be used only as a part of a box reward",
+          "description": "#DR_RANDOM(...) is only valid directly inside box:...(...). Not at top level, not inside a chest."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c69f492becc5",
+      "name": "Generic Reward Rules - DR is invalid or not live [Cast Result]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Cast Probabilities",
+      "column": "Cast Result",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId FROM DynamicResourceReward d\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = d.DynamicResourceId AND m.Status = 2\nWHERE m.\"Key\" IS NULL AND d.DynamicResourceId <> 'social_token'",
+          "errorMessage": "Rewards contain a non-live or invalid DR",
+          "description": "Every DR used in a reward must exist and be live (social_token is exempt)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a018a83192",
+      "name": "Generic Reward Rules - DR is invalid or not live [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId FROM DynamicResourceReward d\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = d.DynamicResourceId AND m.Status = 2\nWHERE m.\"Key\" IS NULL AND d.DynamicResourceId <> 'social_token'",
+          "errorMessage": "Rewards contain a non-live or invalid DR",
+          "description": "Every DR used in a reward must exist and be live (social_token is exempt)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a15ff5f255",
+      "name": "Generic Reward Rules - DR is invalid or not live [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId FROM DynamicResourceReward d\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = d.DynamicResourceId AND m.Status = 2\nWHERE m.\"Key\" IS NULL AND d.DynamicResourceId <> 'social_token'",
+          "errorMessage": "Rewards contain a non-live or invalid DR",
+          "description": "Every DR used in a reward must exist and be live (social_token is exempt)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a2219ea695",
+      "name": "Generic Reward Rules - DR is invalid or not live [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId FROM DynamicResourceReward d\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = d.DynamicResourceId AND m.Status = 2\nWHERE m.\"Key\" IS NULL AND d.DynamicResourceId <> 'social_token'",
+          "errorMessage": "Rewards contain a non-live or invalid DR",
+          "description": "Every DR used in a reward must exist and be live (social_token is exempt)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a3c4979fb7",
+      "name": "Generic Reward Rules - DR tooltip image must be live [Cast Result]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Cast Probabilities",
+      "column": "Cast Result",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId, d.TooltipId FROM DynamicResourceReward d\nLEFT JOIN mysql.image_library i ON i.\"Key\" = d.TooltipId AND i.ImageStatus = 0\nWHERE TRIM(COALESCE(d.TooltipId, '')) <> '' AND i.\"Key\" IS NULL\n  AND NOT regexp_matches(d.TooltipId, '(?i)\\.png$')",
+          "errorMessage": "DR tooltip image does not exist or is not live",
+          "description": "A DR tooltip (dr:key(tooltip)/n) must be a live image from the image library (or a .png link)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a43f21c934",
+      "name": "Generic Reward Rules - DR tooltip image must be live [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId, d.TooltipId FROM DynamicResourceReward d\nLEFT JOIN mysql.image_library i ON i.\"Key\" = d.TooltipId AND i.ImageStatus = 0\nWHERE TRIM(COALESCE(d.TooltipId, '')) <> '' AND i.\"Key\" IS NULL\n  AND NOT regexp_matches(d.TooltipId, '(?i)\\.png$')",
+          "errorMessage": "DR tooltip image does not exist or is not live",
+          "description": "A DR tooltip (dr:key(tooltip)/n) must be a live image from the image library (or a .png link)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a5fa5d17f1",
+      "name": "Generic Reward Rules - DR tooltip image must be live [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId, d.TooltipId FROM DynamicResourceReward d\nLEFT JOIN mysql.image_library i ON i.\"Key\" = d.TooltipId AND i.ImageStatus = 0\nWHERE TRIM(COALESCE(d.TooltipId, '')) <> '' AND i.\"Key\" IS NULL\n  AND NOT regexp_matches(d.TooltipId, '(?i)\\.png$')",
+          "errorMessage": "DR tooltip image does not exist or is not live",
+          "description": "A DR tooltip (dr:key(tooltip)/n) must be a live image from the image library (or a .png link)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a65d0abfb9",
+      "name": "Generic Reward Rules - DR tooltip image must be live [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT d.DynamicResourceId, d.TooltipId FROM DynamicResourceReward d\nLEFT JOIN mysql.image_library i ON i.\"Key\" = d.TooltipId AND i.ImageStatus = 0\nWHERE TRIM(COALESCE(d.TooltipId, '')) <> '' AND i.\"Key\" IS NULL\n  AND NOT regexp_matches(d.TooltipId, '(?i)\\.png$')",
+          "errorMessage": "DR tooltip image does not exist or is not live",
+          "description": "A DR tooltip (dr:key(tooltip)/n) must be a live image from the image library (or a .png link)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a7b7fba9de",
+      "name": "Generic Reward Rules - box max 12 visible rewards [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "WITH boxes AS (\n  SELECT row_number() OVER () AS rid, regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g') AS s FROM BoxReward\n), box_items AS (\n  SELECT rid, trim(u) AS it FROM boxes, unnest(string_split(s, '+')) AS t(u) WHERE trim(u) <> ''\n)\nSELECT i.rid FROM box_items i\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = regexp_extract(i.it, '(?i)^dr:([^/@+\\s]+)', 1) AND m.Status = 2\nGROUP BY i.rid\nHAVING SUM(CASE WHEN COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0 THEN 1 ELSE 0 END) > 12",
+          "errorMessage": "Box reward can not have more than 12 visible rewards",
+          "description": "A box can hold at most 12 visible rewards (hidden live DRs do not count)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a838438371",
+      "name": "Generic Reward Rules - box max 12 visible rewards [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "WITH boxes AS (\n  SELECT row_number() OVER () AS rid, regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g') AS s FROM BoxReward\n), box_items AS (\n  SELECT rid, trim(u) AS it FROM boxes, unnest(string_split(s, '+')) AS t(u) WHERE trim(u) <> ''\n)\nSELECT i.rid FROM box_items i\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = regexp_extract(i.it, '(?i)^dr:([^/@+\\s]+)', 1) AND m.Status = 2\nGROUP BY i.rid\nHAVING SUM(CASE WHEN COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0 THEN 1 ELSE 0 END) > 12",
+          "errorMessage": "Box reward can not have more than 12 visible rewards",
+          "description": "A box can hold at most 12 visible rewards (hidden live DRs do not count)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6a907d6abb2",
+      "name": "Generic Reward Rules - box max 12 visible rewards [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "WITH boxes AS (\n  SELECT row_number() OVER () AS rid, regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g') AS s FROM BoxReward\n), box_items AS (\n  SELECT rid, trim(u) AS it FROM boxes, unnest(string_split(s, '+')) AS t(u) WHERE trim(u) <> ''\n)\nSELECT i.rid FROM box_items i\nLEFT JOIN mtx_dynamic_resource m ON m.\"Key\" = regexp_extract(i.it, '(?i)^dr:([^/@+\\s]+)', 1) AND m.Status = 2\nGROUP BY i.rid\nHAVING SUM(CASE WHEN COALESCE(CAST(m.IsHidden AS INTEGER), 0) = 0 THEN 1 ELSE 0 END) > 12",
+          "errorMessage": "Box reward can not have more than 12 visible rewards",
+          "description": "A box can hold at most 12 visible rewards (hidden live DRs do not count)."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6aa470739b3",
+      "name": "Generic Reward Rules - chest cannot hold only a ctg [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChestReward\nWHERE regexp_matches(trim(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)^ctg@$')",
+          "errorMessage": "Chance reward (ctg) cannot be the single reward in a chest",
+          "description": "A chest whose only content is a chance reward is not allowed."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6ab6fbbb976",
+      "name": "Generic Reward Rules - chest cannot hold only a ctg [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChestReward\nWHERE regexp_matches(trim(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)^ctg@$')",
+          "errorMessage": "Chance reward (ctg) cannot be the single reward in a chest",
+          "description": "A chest whose only content is a chance reward is not allowed."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6acfae3e434",
+      "name": "Generic Reward Rules - chest cannot hold only a ctg [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChestReward\nWHERE regexp_matches(trim(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)^ctg@$')",
+          "errorMessage": "Chance reward (ctg) cannot be the single reward in a chest",
+          "description": "A chest whose only content is a chance reward is not allowed."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6adf6a94836",
+      "name": "Generic Reward Rules - content unlock DR only in Content Unlock events [Cast Result]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Cast Probabilities",
+      "column": "Cast Result",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM DynamicResourceReward WHERE starts_with(\"DynamicResourceId\", 'content_unlock')",
+          "errorMessage": "Dynamic resource with prefix content_unlock can be used only with Content Unlock events",
+          "description": "DRs starting with content_unlock may only be used in Content Unlock events. Import to every event EXCEPT Content Unlock."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6aeb496cebd",
+      "name": "Generic Reward Rules - content unlock DR only in Content Unlock events [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM DynamicResourceReward WHERE starts_with(\"DynamicResourceId\", 'content_unlock')",
+          "errorMessage": "Dynamic resource with prefix content_unlock can be used only with Content Unlock events",
+          "description": "DRs starting with content_unlock may only be used in Content Unlock events. Import to every event EXCEPT Content Unlock."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6af3e7b6a7b",
+      "name": "Generic Reward Rules - content unlock DR only in Content Unlock events [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM DynamicResourceReward WHERE starts_with(\"DynamicResourceId\", 'content_unlock')",
+          "errorMessage": "Dynamic resource with prefix content_unlock can be used only with Content Unlock events",
+          "description": "DRs starting with content_unlock may only be used in Content Unlock events. Import to every event EXCEPT Content Unlock."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b08d9648e3",
+      "name": "Generic Reward Rules - content unlock DR only in Content Unlock events [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM DynamicResourceReward WHERE starts_with(\"DynamicResourceId\", 'content_unlock')",
+          "errorMessage": "Dynamic resource with prefix content_unlock can be used only with Content Unlock events",
+          "description": "DRs starting with content_unlock may only be used in Content Unlock events. Import to every event EXCEPT Content Unlock."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b12b578a2e",
+      "name": "Generic Reward Rules - ctg exactly one reward [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward c\nWHERE regexp_matches(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(json_extract_string(to_json(c), '$.RewardsBucket'), ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\+')",
+          "errorMessage": "Chance reward (ctg) can contain only one reward",
+          "description": "A chance reward can contain only one reward."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b2dae7140d",
+      "name": "Generic Reward Rules - ctg exactly one reward [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward c\nWHERE regexp_matches(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(json_extract_string(to_json(c), '$.RewardsBucket'), ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\+')",
+          "errorMessage": "Chance reward (ctg) can contain only one reward",
+          "description": "A chance reward can contain only one reward."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b39151e085",
+      "name": "Generic Reward Rules - ctg exactly one reward [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward c\nWHERE regexp_matches(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(json_extract_string(to_json(c), '$.RewardsBucket'), ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\+')",
+          "errorMessage": "Chance reward (ctg) can contain only one reward",
+          "description": "A chance reward can contain only one reward."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b482c7fb88",
+      "name": "Generic Reward Rules - ctg inner reward type [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "WITH inner_items AS (\n  SELECT trim(u) AS it\n  FROM ChanceReward c, unnest(string_split(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(json_extract_string(to_json(c), '$.RewardsBucket'), ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '+')) AS t(u)\n  WHERE trim(u) <> ''\n)\nSELECT it FROM inner_items\nWHERE NOT (starts_with(lower(it), 'dr:') OR starts_with(lower(it), 'dr_allowance') OR starts_with(lower(it), 'sticker_pack:'))",
+          "errorMessage": "Chance reward (ctg) can contain only a DR, a dr_allowance or a sticker_pack",
+          "description": "Inside ctg only a DR, a dr_allowance or a sticker pack is allowed."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b51b434315",
+      "name": "Generic Reward Rules - ctg inner reward type [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "WITH inner_items AS (\n  SELECT trim(u) AS it\n  FROM ChanceReward c, unnest(string_split(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(json_extract_string(to_json(c), '$.RewardsBucket'), ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '+')) AS t(u)\n  WHERE trim(u) <> ''\n)\nSELECT it FROM inner_items\nWHERE NOT (starts_with(lower(it), 'dr:') OR starts_with(lower(it), 'dr_allowance') OR starts_with(lower(it), 'sticker_pack:'))",
+          "errorMessage": "Chance reward (ctg) can contain only a DR, a dr_allowance or a sticker_pack",
+          "description": "Inside ctg only a DR, a dr_allowance or a sticker pack is allowed."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b6ba0b8683",
+      "name": "Generic Reward Rules - ctg inner reward type [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "WITH inner_items AS (\n  SELECT trim(u) AS it\n  FROM ChanceReward c, unnest(string_split(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(json_extract_string(to_json(c), '$.RewardsBucket'), ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '+')) AS t(u)\n  WHERE trim(u) <> ''\n)\nSELECT it FROM inner_items\nWHERE NOT (starts_with(lower(it), 'dr:') OR starts_with(lower(it), 'dr_allowance') OR starts_with(lower(it), 'sticker_pack:'))",
+          "errorMessage": "Chance reward (ctg) can contain only a DR, a dr_allowance or a sticker_pack",
+          "description": "Inside ctg only a DR, a dr_allowance or a sticker pack is allowed."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b74ed37855",
+      "name": "Generic Reward Rules - ctg only inside a chest [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward WHERE __depth = '0'\nUNION ALL\nSELECT 1 FROM BoxReward\nWHERE regexp_matches(concat('+', regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)\\+\\s*ctg@')",
+          "errorMessage": "Chance reward (ctg) can be used only as a part of a chest reward",
+          "description": "A chance reward ctg(...) is only valid directly inside chest:...(...). Not at top level, not inside a box."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b89bd0ed77",
+      "name": "Generic Reward Rules - ctg only inside a chest [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward WHERE __depth = '0'\nUNION ALL\nSELECT 1 FROM BoxReward\nWHERE regexp_matches(concat('+', regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)\\+\\s*ctg@')",
+          "errorMessage": "Chance reward (ctg) can be used only as a part of a chest reward",
+          "description": "A chance reward ctg(...) is only valid directly inside chest:...(...). Not at top level, not inside a box."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6b982605114",
+      "name": "Generic Reward Rules - ctg only inside a chest [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward WHERE __depth = '0'\nUNION ALL\nSELECT 1 FROM BoxReward\nWHERE regexp_matches(concat('+', regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(COALESCE(\"RewardsBucket\", ''), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g'), '\\([^()]*\\)', '@', 'g')), '(?i)\\+\\s*ctg@')",
+          "errorMessage": "Chance reward (ctg) can be used only as a part of a chest reward",
+          "description": "A chance reward ctg(...) is only valid directly inside chest:...(...). Not at top level, not inside a box."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6ba0895fedc",
+      "name": "Generic Reward Rules - ctg percent 1-100 [Collection Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Collection",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward\nWHERE TRY_CAST(\"Chance\" AS INTEGER) IS NULL OR TRY_CAST(\"Chance\" AS INTEGER) NOT BETWEEN 1 AND 100",
+          "errorMessage": "Chance reward (ctg) percent must be between 1 and 100",
+          "description": "The chance percent must be between 1 and 100."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6bb8bc715ac",
+      "name": "Generic Reward Rules - ctg percent 1-100 [Duplication Bar Reward]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Duplication Bar",
+      "column": "Reward",
+      "targetRow": null,
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward\nWHERE TRY_CAST(\"Chance\" AS INTEGER) IS NULL OR TRY_CAST(\"Chance\" AS INTEGER) NOT BETWEEN 1 AND 100",
+          "errorMessage": "Chance reward (ctg) percent must be between 1 and 100",
+          "description": "The chance percent must be between 1 and 100."
+        }
+      ]
+    },
+    {
+      "id": "01a2bc84-7816-7504-b3cb-c6bc1c3878ec",
+      "name": "Generic Reward Rules - ctg percent 1-100 [Grand Prize]",
+      "enabled": true,
+      "editAccess": "restricted",
+      "tab": "Globals",
+      "column": "Value",
+      "targetRow": "GrandPrizeRewards",
+      "queries": [
+        {
+          "query": "SELECT 1 FROM ChanceReward\nWHERE TRY_CAST(\"Chance\" AS INTEGER) IS NULL OR TRY_CAST(\"Chance\" AS INTEGER) NOT BETWEEN 1 AND 100",
+          "errorMessage": "Chance reward (ctg) percent must be between 1 and 100",
+          "description": "The chance percent must be between 1 and 100."
+        }
+      ]
+    }
+  ]
+}
