@@ -1144,6 +1144,18 @@
       "targetTab": null,
       "targetColumn": null,
       "targetRow": null
+    },
+    {
+      "id": "01a2bc87-0a2d-78db-8506-22339e0d5f8a",
+      "name": "zzzzzzzzzzzzzzzz",
+      "description": "zzzzzzzzzzzzzzzz",
+      "errorMessage": "zzzzzzzzzzzzzzzz",
+      "query": "SELECT CAST(-1 AS BIGINT) AS \"Id\", '(fewer than 3 Hook Eligible rows)' AS \"Problem\"\nWHERE (SELECT COUNT(*) FROM \"Cast Probabilities\" p WHERE TRIM(COALESCE(p.\"Cast Result\", '')) <> '' AND upper(TRIM(COALESCE(p.\"Hook Eligible\", ''))) = 'TRUE') < 3;",
+      "enabled": true,
+      "editAccess": "restricted",
+      "targetTab": null,
+      "targetColumn": null,
+      "targetRow": null
     }
   ],
   "rewardRules": [
